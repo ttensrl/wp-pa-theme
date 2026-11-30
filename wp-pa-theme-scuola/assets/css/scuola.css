@@ -200,3 +200,135 @@ body { font-family: var(--sc-font); color: var(--sc-text); background: #fff !imp
 	.sc-brand__text { font-size: 1rem; line-height: 1.4rem; }
 	.sc-didattica h2, .sc-services h2 { font-size: 2.25rem; }
 }
+
+/* ================================================================== *
+ * Pagine interne (modello Design Scuole): notizie, servizi, indice
+ * ================================================================== */
+body { --sc-accent: var(--sc-red); --sc-accent-bright: #ff5f78; }
+body.sc-tone-green { --sc-accent: var(--sc-green); --sc-accent-bright: #19e08e; }
+body.sc-tone-purple { --sc-accent: var(--sc-purple); --sc-accent-bright: #e05cff; }
+body.sc-tone-red { --sc-accent: var(--sc-red); }
+
+/* Breadcrumb del parent, resa come nel modello */
+.breadcrumb-wrapper { background: #fff; padding: 10px 0 !important; }
+.breadcrumb-wrapper .breadcrumb-container { max-width: 1296px; margin-inline: auto; padding-inline: 12px; }
+.breadcrumb-wrapper .breadcrumb { margin: 0; font-size: .875rem; font-family: var(--sc-font); }
+.breadcrumb-wrapper .breadcrumb a { color: var(--sc-text); font-weight: 600; }
+.breadcrumb-wrapper .breadcrumb .icon { width: 14px; height: 14px; }
+
+/* Hero delle liste */
+.sc-listhero { position: relative; overflow: hidden; color: #fff; padding: 56px 0 64px; min-height: 246px; background: linear-gradient(110deg, #c8323f, #d1344c); }
+body.sc-tone-green .sc-listhero { background: linear-gradient(110deg, #0e8a3a 0%, #2fae6a 60%, #4cc38a 100%); }
+body.sc-tone-purple .sc-listhero { background: linear-gradient(120deg, #b21dd0 0%, #8d1aa8 55%, #5e0f66 100%); }
+.sc-listhero .container { position: relative; z-index: 1; }
+.sc-listhero h1 { color: #fff; font-size: 3.5rem; line-height: 1.1; font-weight: 300; margin: 0 0 16px; }
+.sc-listhero p { color: #fff; font-size: 1.5rem; line-height: 2.25rem; font-weight: 300; max-width: 520px; margin: 0; }
+.sc-listhero::before { content: ""; position: absolute; right: 0; top: 0; width: 50%; height: 100%; pointer-events: none; }
+body.sc-tone-green .sc-listhero::before { background:
+	linear-gradient(115deg, transparent 0 34%, rgba(255,255,255,.12) 34% 56%, transparent 56%),
+	linear-gradient(60deg, transparent 0 48%, rgba(255,255,255,.14) 48% 100%); clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%); }
+body.sc-tone-purple .sc-listhero::before { right: -60px; top: -120px; width: 560px; height: 560px; border-radius: 50%; background: rgba(60, 5, 70, .45); }
+body.sc-tone-red .sc-listhero::before { right: -80px; top: -140px; width: 520px; height: 520px; border-radius: 50%; background: rgba(120, 10, 30, .3); }
+
+.sc-section--grey { background: #f5f5f5; }
+.sc-list .sc-section { padding: 56px 0; }
+.sc-list .sc-card { height: 100%; }
+
+/* Card */
+.sc-card__comments { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; color: var(--sc-muted); font-size: .9375rem; }
+.sc-card--notice .sc-card__kind { color: var(--sc-green); font-weight: 600; font-size: 1rem; }
+.sc-card--notice .sc-card__kind time { margin-left: 8px; font-weight: 400; color: var(--sc-muted); font-size: .875rem; }
+.sc-card__thumb { display: block; }
+.sc-card__thumb.is-placeholder { background: linear-gradient(160deg, #1f8a8a, #d9b36b); }
+
+/* Servizi: card con icona */
+.sc-service--icon { flex-direction: row; align-items: flex-start; gap: 16px; padding: 24px; }
+.sc-service--icon > svg { flex: none; color: var(--sc-purple); }
+.sc-service--icon strong { display: block; margin-bottom: 4px; }
+.sc-service--icon span span { display: block; }
+
+/* Paginazione */
+.sc-pagination { margin-top: 40px; }
+.sc-pagination .nav-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
+.sc-pagination .page-numbers { display: inline-block; min-width: 40px; padding: 8px 12px; text-align: center; border: 1px solid #cfd6dc; border-radius: 4px; color: var(--sc-ink) !important; font-weight: 600; background: #fff; }
+.sc-pagination .page-numbers.current { background: var(--sc-accent); border-color: var(--sc-accent); color: #fff !important; }
+
+/* Stampa / condividi, argomenti */
+.sc-printshare { margin: 0 0 32px; font-size: .9375rem; display: flex; align-items: center; gap: 8px; color: var(--sc-accent); }
+.sc-printshare a, .sc-printshare button { color: var(--sc-accent) !important; text-decoration: underline !important; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+.sc-aside-title { font-size: 1rem; line-height: 1.5rem; font-weight: 700; color: var(--sc-ink); margin: 0 0 12px; }
+.sc-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 24px; }
+.sc-chips a { display: inline-block; border: 1px solid var(--sc-accent); border-radius: 100px; padding: 2px 16px; font-size: .875rem; line-height: 1.25rem; font-weight: 600; color: var(--sc-accent) !important; }
+.sc-chips a:hover { background: var(--sc-accent); color: #fff !important; }
+
+/* Prosa (testo lungo in Lora) */
+.sc-prose, .sc-prose p, .sc-prose li { font-family: "Lora", Georgia, serif; font-size: 1.125rem; line-height: 1.7; color: var(--sc-text); }
+.sc-prose p { margin: 0 0 20px; }
+.sc-prose h2 { font-family: var(--sc-font); font-size: 2rem; line-height: 2.5rem; font-weight: 700; color: var(--sc-ink); margin: 48px 0 16px; scroll-margin-top: 24px; }
+.sc-prose h3 { font-family: var(--sc-font); font-size: 1.5rem; font-weight: 600; color: var(--sc-ink); margin: 32px 0 12px; }
+.sc-prose a { color: var(--sc-ink) !important; text-decoration: underline !important; }
+.sc-prose img { max-width: 100%; height: auto; }
+.sc-prose blockquote { margin: 28px 0 28px 40px; padding: 4px 0 4px 32px; border-left: 4px solid var(--sc-accent-bright); }
+.sc-prose ul, .sc-prose ol { padding-left: 1.5rem; margin: 0 0 20px; }
+.sc-article__body.has-dropcap > p:first-child::first-letter { float: left; font-family: var(--sc-font); font-size: 4.25rem; line-height: .85; font-weight: 300; color: var(--sc-ink); padding: 6px 12px 0 0; }
+
+/* Dettaglio notizia */
+.sc-article__hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 480px; }
+.sc-article__hero-text { display: flex; align-items: center; }
+.sc-article__hero-in { padding: 48px 48px 48px max(24px, calc((100vw - 1296px) / 2 + 12px)); width: 100%; }
+.sc-article__hero h1 { font-size: 3rem; line-height: 1.15; font-weight: 600; color: var(--sc-ink); margin: 0 0 24px; letter-spacing: -1px; }
+.sc-article__lead { font-size: 1.5rem; line-height: 2rem; font-weight: 300; color: var(--sc-text); margin: 0 0 40px; }
+.sc-article__by { margin-top: 24px !important; color: var(--sc-text); font-size: .9375rem; }
+.sc-article__hero-media { background: linear-gradient(135deg, #0d6a8c 0%, #4f8c95 35%, #d7b97a 70%, #7b8a5a 100%); overflow: hidden; }
+.sc-article__hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sc-article__grid { padding-block: 48px 64px; }
+.sc-article__aside { padding-top: 8px; }
+
+/* Dettaglio servizio */
+.sc-service-head { padding: 48px 0; }
+.sc-service-head__main { display: flex; align-items: center; gap: 32px; }
+.sc-service-head__logo { flex: none; width: 144px; height: 144px; border-radius: 50%; background: #fff; box-shadow: 0 2px 14px rgba(0,0,0,.14); display: flex; align-items: center; justify-content: center; color: #aab9c6; }
+.sc-service-head__kicker { margin: 0 0 4px; font-weight: 600; color: var(--sc-accent); }
+.sc-service-head__kicker a { color: var(--sc-accent) !important; }
+.sc-service-head h1 { font-size: 3rem; line-height: 1.1; font-weight: 700; color: var(--sc-ink); margin: 0 0 12px; letter-spacing: -1px; }
+.sc-service-head__lead { font-size: 1.5rem; line-height: 2rem; font-weight: 300; color: var(--sc-ink); margin: 0; }
+.sc-service-note { background: var(--sc-slate); color: #fff; text-align: center; font-weight: 600; margin: 0; padding: 10px 24px; }
+.sc-service-body { padding-block: 40px 72px; }
+.sc-detail-section { margin-bottom: 56px; scroll-margin-top: 24px; }
+.sc-detail-section h2 { font-size: 2rem; line-height: 2.5rem; font-weight: 700; color: var(--sc-ink); margin: 0 0 20px; }
+.sc-btn--accent { background: var(--sc-accent); color: #fff !important; padding: 14px 24px; font-size: 1rem; }
+.sc-btn--accent:hover { filter: brightness(.9); }
+.sc-contacts dt { font-size: 1.125rem; font-weight: 600; color: var(--sc-ink); margin: 16px 0 4px; }
+.sc-contacts dd { margin: 0; font-family: "Lora", Georgia, serif; }
+.sc-contacts a { color: var(--sc-ink) !important; }
+
+/* Indice della pagina / navigazione di sezione */
+.sc-index-wrap { margin-bottom: 32px; }
+.sc-index__title { display: flex; justify-content: space-between; align-items: center; font-size: 1rem; line-height: 1.5rem; font-weight: 600; color: var(--sc-ink); margin: 0; padding: 14px 20px 14px 0; position: relative; border-bottom: 4px solid #e6e6e6; }
+.sc-index__title::after { content: ""; position: absolute; left: 0; bottom: -4px; width: 36px; height: 4px; background: var(--sc-accent); }
+.sc-index__title svg { color: var(--sc-accent); }
+.sc-index__list { list-style: none; margin: 0; padding: 12px 0 0; }
+.sc-index__list li a { display: block; padding: 7px 0 7px 24px; font-size: 1rem; line-height: 1.5rem; color: var(--sc-accent) !important; }
+.sc-index__list li a:hover { text-decoration: underline; }
+.sc-index__list li.is-current a { font-weight: 700; }
+@media (min-width: 992px) { .sc-index-wrap { position: sticky; top: 24px; } }
+.sc-index-widgets { margin-top: 24px; }
+
+@media (max-width: 991px) {
+	.sc-listhero h1 { font-size: 2.5rem; }
+	.sc-article__hero { grid-template-columns: 1fr; min-height: 0; }
+	.sc-article__hero-media { min-height: 240px; order: -1; }
+	.sc-article__hero-in { padding: 32px 24px; }
+	.sc-article__hero h1, .sc-service-head h1 { font-size: 2.25rem; }
+	.sc-service-head__main { flex-direction: column; align-items: flex-start; }
+}
+
+/* Nelle pagine interne i link di card, chip e titoli non sono sottolineati (lo sono solo nel testo e nei link di servizio) */
+.sc-list a, .sc-article a, .sc-service-page a, .sc-card a, .sc-service { text-decoration: none; }
+.sc-article .sc-prose a, .sc-service-page .sc-prose a { text-decoration: underline; }
+.sc-card h3 a:hover, .sc-service:hover strong { text-decoration: underline; }
+
+/* Menu principale allineato al logo (modello: box della prima voce a filo del logo, testo rientrato di 16px).
+   Il parent da' alla lista un padding-left di 24px. */
+.sc-navbar .navbar-collapsable .navbar-nav.sc-menu { padding-left: 0 !important; margin-left: 0 !important; }
+.sc-navbar .navbar-collapsable .navbar-nav.sc-menu > li > a { padding-left: 16px !important; padding-right: 16px !important; }

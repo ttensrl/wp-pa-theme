@@ -7,28 +7,54 @@
 $address = dci_mod( 'site_contact_address' );
 $phone   = dci_mod( 'site_contact_phone' );
 $vat     = dci_mod( 'site_contact_vat' );
-$cols    = apply_filters( 'musei_footer_columns', array(
+
+/* Helper per trovare page per slug - definizione locale */
+if ( ! function_exists( 'mu_find_page_permalink' ) ) {
+	function mu_find_page_permalink( $slug ) {
+		$page = get_page_by_path( $slug );
+		return $page ? get_permalink( $page ) : '';
+	}
+}
+
+/* Helper per trovare CPT archive */
+if ( ! function_exists( 'mu_cpt_archive_link' ) ) {
+	function mu_cpt_archive_link( $post_type ) {
+		$link = get_post_type_archive_link( $post_type );
+		return $link ?: '#';
+	}
+}
+
+$cols = apply_filters( 'musei_footer_columns', array(
 	__( 'Menù principale', 'wp-digital-italia-musei' ) => array(
-		array( __( 'Organizza la visita', 'wp-digital-italia-musei' ), home_url( '/#orari' ) ),
-		array( __( 'Esplora il Museo', 'wp-digital-italia-musei' ), get_post_type_archive_link( 'sede' ) ),
-		array( __( 'Mostre ed eventi', 'wp-digital-italia-musei' ), get_post_type_archive_link( 'mostra' ) ),
-		array( __( 'Educazione e ricerca', 'wp-digital-italia-musei' ), '#' ),
+		array( __( 'Organizza la visita', 'wp-digital-italia-musei' ), mu_find_page_permalink( 'organizza-la-visita' ) ?: home_url( '/organizza-la-visita/' ) ),
+		array( __( 'Biglietti', 'wp-digital-italia-musei' ), mu_find_page_permalink( 'biglietti' ) ?: home_url( '/biglietti/' ) ),
+		array( __( 'Le sedi', 'wp-digital-italia-musei' ), mu_cpt_archive_link( 'sede' ) ),
+		array( __( 'Le opere', 'wp-digital-italia-musei' ), mu_cpt_archive_link( 'opera' ) ),
+		array( __( 'Mostre ed eventi', 'wp-digital-italia-musei' ), mu_cpt_archive_link( 'mostra' ) ),
 	),
-	__( 'Organizzazione', 'wp-digital-italia-musei' ) => array(
-		array( __( 'Statuto', 'wp-digital-italia-musei' ), '#' ),
-		array( __( 'Dirigenti e personale', 'wp-digital-italia-musei' ), '#' ),
-		array( __( 'Uffici', 'wp-digital-italia-musei' ), '#' ),
-		array( __( 'Supporta il museo', 'wp-digital-italia-musei' ), home_url( '/#supporta' ) ),
-		array( __( 'Lavora con noi', 'wp-digital-italia-musei' ), '#' ),
+	__( 'Informazioni', 'wp-digital-italia-musei' ) => array(
+		array( __( 'Il museo', 'wp-digital-italia-musei' ), mu_find_page_permalink( 'il-museo' ) ?: home_url( '/il-museo/' ) ),
+		array( __( 'Educazione e ricerca', 'wp-digital-italia-musei' ), mu_find_page_permalink( 'educazione-e-ricerca' ) ?: home_url( '/educazione-e-ricerca/' ) ),
+		array( __( 'Contatti', 'wp-digital-italia-musei' ), mu_find_page_permalink( 'contatti-musei' ) ?: home_url( '/contatti-musei/' ) ),
+		array( __( 'Privacy', 'wp-digital-italia-musei' ), mu_find_page_permalink( 'privacy' ) ?: home_url( '/privacy/' ) ),
+		array( __( 'Accessibilità', 'wp-digital-italia-musei' ), mu_find_page_permalink( 'accessibilita' ) ?: home_url( '/accessibilita/' ) ),
+		array( __( 'Note legali', 'wp-digital-italia-musei' ), mu_find_page_permalink( 'note-legali' ) ?: home_url( '/note-legali/' ) ),
 	),
-	__( 'Trasparenza', 'wp-digital-italia-musei' ) => array(
-		array( __( 'Amministrazione trasparente', 'wp-digital-italia-musei' ), '#' ),
-		array( __( 'Regolamento del museo', 'wp-digital-italia-musei' ), '#' ),
-		array( __( 'Bandi e gare', 'wp-digital-italia-musei' ), '#' ),
-		array( __( 'Bilanci', 'wp-digital-italia-musei' ), '#' ),
-		array( __( 'Beni, immobili e patrimoni', 'wp-digital-italia-musei' ), '#' ),
+	__( 'Supporto', 'wp-digital-italia-musei' ) => array(
+		array( __( 'Supporta il museo', 'wp-digital-italia-musei' ), mu_find_page_permalink( 'supporta' ) ?: home_url( '/supporta/' ) ),
 	),
 ) );
+
+/* Support URL filter */
+$support_url = apply_filters( 'musei_support_url', mu_find_page_permalink( 'supporta' ) ?: home_url( '/supporta/' ) );
+$footer_links = array(
+	array( 'label' => __( 'Privacy & cookie policy', 'wp-digital-italia-musei' ), 'url' => mu_find_page_permalink( 'privacy' ) ?: '#' ),
+	array( 'label' => __( 'Dichiarazione di accessibilità', 'wp-digital-italia-musei' ), 'url' => mu_find_page_permalink( 'accessibilita' ) ?: '#' ),
+	array( 'label' => __( 'Note legali', 'wp-digital-italia-musei' ), 'url' => mu_find_page_permalink( 'note-legali' ) ?: '#' ),
+	array( 'label' => __( 'Carta dei servizi', 'wp-digital-italia-musei' ), 'url' => home_url( '/carta-dei-servizi/' ) ),
+	array( 'label' => __( 'Mappa del sito', 'wp-digital-italia-musei' ), 'url' => home_url( '/' ) ),
+);
+$bottom = dci_footer_utility_links() ?: $footer_links;
 ?>
 <section class="mu-rating" aria-labelledby="mu-rating-title">
 	<div class="container">
@@ -65,9 +91,8 @@ $cols    = apply_filters( 'musei_footer_columns', array(
 					<?php if ( $address ) : ?><li><?php echo esc_html( $address ); ?></li><?php endif; ?>
 					<?php if ( $phone ) : ?><li><?php echo esc_html( sprintf( /* translators: %s: numero */ __( 'Centralino %s', 'wp-digital-italia-musei' ), $phone ) ); ?></li><?php endif; ?>
 					<?php if ( $vat ) : ?><li><?php echo esc_html( sprintf( /* translators: %s: partita IVA */ __( 'P.IVA %s', 'wp-digital-italia-musei' ), $vat ) ); ?></li><?php endif; ?>
-					<li><a href="#"><?php esc_html_e( 'Feedback e segnalazioni', 'wp-digital-italia-musei' ); ?></a></li>
-					<li><a href="#"><?php esc_html_e( 'Stampa', 'wp-digital-italia-musei' ); ?></a></li>
-					<li><a href="#"><?php esc_html_e( 'FAQ', 'wp-digital-italia-musei' ); ?></a></li>
+					<li><a href="<?php echo esc_url( home_url( '/contatti-musei/' ) ); ?>"><?php esc_html_e( 'Feedback e segnalazioni', 'wp-digital-italia-musei' ); ?></a></li>
+					<li><a href="<?php echo esc_url( apply_filters( 'musei_support_url', '#' ) ); ?>"><?php esc_html_e( 'Supporta', 'wp-digital-italia-musei' ); ?></a></li>
 				</ul>
 			</div>
 			<div class="col-md-4">
@@ -77,16 +102,7 @@ $cols    = apply_filters( 'musei_footer_columns', array(
 		</div>
 
 		<ul class="mu-footer__bottom">
-			<?php
-			$bottom = dci_footer_utility_links() ?: array(
-				array( 'label' => __( 'Dichiarazione di accessibilità', 'wp-digital-italia-musei' ), 'url' => '#' ),
-				array( 'label' => __( 'Privacy & cookie policy', 'wp-digital-italia-musei' ), 'url' => '#' ),
-				array( 'label' => __( 'Note legali', 'wp-digital-italia-musei' ), 'url' => '#' ),
-				array( 'label' => __( 'Carta dei servizi', 'wp-digital-italia-musei' ), 'url' => '#' ),
-				array( 'label' => __( 'Mappa del sito', 'wp-digital-italia-musei' ), 'url' => '#' ),
-			);
-			foreach ( $bottom as $link ) :
-			?>
+			<?php foreach ( $bottom as $link ) : ?>
 				<li><a href="<?php echo esc_url( $link['url'] ); ?>"><?php echo esc_html( $link['label'] ); ?></a></li>
 			<?php endforeach; ?>
 		</ul>

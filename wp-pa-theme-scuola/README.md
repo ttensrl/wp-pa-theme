@@ -1,6 +1,6 @@
 # WP Digital Italia - Scuole (child theme)
 
-Child theme di `wp-pa-theme` per il profilo **scuola**, allineato al modello [Design Scuole](https://italia.github.io/design-scuole-pagine-statiche/) di Designers Italia. Per ora sono realizzati **header, footer e home**; le pagine interne usano i template del parent con la palette del profilo.
+Child theme di `wp-pa-theme` per il profilo **scuola**, allineato al modello [Design Scuole](https://italia.github.io/design-scuole-pagine-statiche/) di Designers Italia. Sono realizzati **header, footer, home, lista e dettaglio delle notizie, lista e dettaglio dei servizi**; le altre pagine interne usano i template del parent con la palette del profilo.
 
 ## Struttura
 - `style.css`: intestazione del tema (la versione fa da cache-buster per il CSS).
@@ -8,6 +8,10 @@ Child theme di `wp-pa-theme` per il profilo **scuola**, allineato al modello [De
 - `template-parts/header/site-scuola.php`: fascia del Ministero con "Accedi", marchio a tre righe, ricerca e social, menu a colori per sezione (Scuola rosso, Servizi viola, Novità verde, Didattica blu) e argomenti a destra.
 - `template-parts/footer/site-scuola.php`: marchio, quattro colonne di link, link legali con social, dati dell'istituto, credito a Designers Italia.
 - `page-templates/page-home.php`: hero, Notizie e Circolari, Servizi, La didattica (offerta formativa ad accordion), risorse didattiche.
+- `home.php`, `archive.php`, `single.php`, `template-parts/news/card.php`, `template-parts/list/hero.php`: lista "Novità" (hero verde, notizie e circolari recenti), archivi di categoria/tag e dettaglio notizia (hero con immagine, argomenti, capolettera, altre notizie).
+- `archive-servizio.php`, `single-servizio.php`: lista dei servizi (hero viola) e dettaglio con indice della pagina, strutture di riferimento e contatti. L'archivio dei servizi e' attivato da `functions.php`: dopo il deploy salvare i permalink.
+- `sidebar.php`: sidebar unica "Indice della pagina" (ancore nei dettagli, navigazione di sezione negli archivi). Colore di sezione per contesto con le classi `sc-tone-*` sul body.
+- `assets/js/scuola.js`: "Stampa / Condividi" e voce attiva dell'indice.
 - `assets/css/scuola.css`, `assets/images/` (pattern e ornamenti dell'hero).
 
 ## Opzioni (Customizer / filtri)

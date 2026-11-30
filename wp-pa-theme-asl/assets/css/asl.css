@@ -931,8 +931,8 @@ a:focus {
 
 .asl-section { background: var(--asl-section); padding: 48px 0; border-top: 1px solid #dde3e6; }
 .asl-section--white { background: #fff; }
-.asl-section__title { font-size: 2.5rem; line-height: 3rem; font-weight: 700; margin: 0 0 16px; color: var(--asl-ink); }
-.asl-section__lead { font-size: 1.5rem; line-height: 2rem; color: var(--asl-text-2); margin: 0 0 32px; }
+.asl-section__title { font-size: 2rem; line-height: 2.5rem; font-weight: 700; margin: 0 0 16px; color: var(--asl-ink); }
+.asl-section__lead { font-size: 1.25rem; line-height: 1.75rem; color: var(--asl-text-2); margin: 0 0 32px; }
 
 .asl-btn {
 	display: inline-block; background: var(--asl-link); color: #fff !important; border: 0;
@@ -964,7 +964,7 @@ a:focus {
 /* In evidenza */
 .asl-featured { display: flex; background: #fff; box-shadow: 0 4px 16px rgba(0,0,0,.15); min-height: 240px; }
 .asl-featured__body { flex: 1 1 50%; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
-.asl-featured__title { font-size: 2rem; line-height: 2.5rem; font-weight: 700; margin: 0; }
+.asl-featured__title { font-size: 1.75rem; line-height: 2.25rem; font-weight: 700; margin: 0; }
 .asl-featured__title a { color: var(--asl-header); text-decoration: none; }
 .asl-featured__text { color: var(--asl-text-2); font-size: 1.0625rem; line-height: 1.5; margin: 0; }
 .asl-featured__media { flex: 1 1 50%; background: linear-gradient(135deg, var(--asl-header), var(--asl-topbar)); }
@@ -973,7 +973,7 @@ a:focus {
 
 /* Link con descrizione (servizi) */
 .asl-link-item { border-bottom: 1px solid #c5c7c9; padding-bottom: 20px; height: 100%; }
-.asl-link-item h3 { font-size: 2rem; line-height: 2.5rem; font-weight: 700; margin: 0 0 12px; }
+.asl-link-item h3 { font-size: 1.5rem; line-height: 2rem; font-weight: 700; margin: 0 0 12px; }
 .asl-link-item h3 a { color: var(--asl-header); text-decoration: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .asl-link-item h3 svg { color: var(--asl-link); flex: none; }
 .asl-link-item p { color: var(--asl-text-2); margin: 0; font-size: 1rem; }
@@ -984,7 +984,7 @@ a:focus {
 .asl-fse::before { left: 0; top: 0; width: 220px; height: 100%; background: radial-gradient(circle, #fff 3px, transparent 4px) 0 0 / 22px 22px; }
 .asl-fse::after { right: -40px; top: -60px; width: 190px; height: 190px; border-radius: 50%; border: 14px solid #fff; }
 .asl-fse .container { position: relative; z-index: 1; }
-.asl-fse h2 { color: #fff; font-size: 2.5rem; line-height: 3rem; font-weight: 700; margin: 0 0 12px; }
+.asl-fse h2 { color: #fff; font-size: 2rem; line-height: 2.5rem; font-weight: 700; margin: 0 0 12px; }
 .asl-fse p { margin: 0 0 24px; font-size: 1rem; }
 
 /* Card */
@@ -992,9 +992,9 @@ a:focus {
 .asl-card span, .asl-card h3 { color: var(--asl-header); font-weight: 700; }
 .asl-card-icon { color: var(--asl-link); flex: none; }
 .asl-card--row { align-items: center; justify-content: space-between; padding: 22px 20px; gap: 12px; }
-.asl-card--row span { font-size: 1.5rem; line-height: 2rem; }
+.asl-card--row span { font-size: 1.25rem; line-height: 1.75rem; }
 .asl-card--target { align-items: center; justify-content: space-between; padding: 0 20px; min-height: 108px; gap: 12px; border-bottom: 8px solid #cfe5ea; }
-.asl-card--target span { font-size: 1.5rem; line-height: 2rem; }
+.asl-card--target span { font-size: 1.25rem; line-height: 1.75rem; }
 .asl-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,.25); }
 
 /* Notizie */
@@ -1004,7 +1004,7 @@ a:focus {
 .asl-news__media.is-v1 { background: #36728a; }
 .asl-news__media.is-v2 { background: #d9c9a8; }
 .asl-news__body { padding: 20px; display: flex; flex-direction: column; flex: 1; gap: 12px; }
-.asl-news__body h3 { font-size: 1.75rem; font-weight: 700; margin: 0; line-height: 2rem; }
+.asl-news__body h3 { font-size: 1.5rem; font-weight: 700; margin: 0; line-height: 2rem; }
 .asl-news__body h3 a { color: var(--asl-header); text-decoration: none; }
 .asl-news__body p { color: var(--asl-text-2); margin: 0; font-size: .9375rem; }
 .asl-news__meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: auto; }
@@ -1050,8 +1050,8 @@ a:focus {
 
 /* Titoli piu' piccoli su mobile */
 @media (max-width: 767px) {
-	.asl-section__title, .asl-fse h2 { font-size: 2rem; line-height: 2.5rem; }
-	.asl-link-item h3, .asl-featured__title { font-size: 1.5rem; line-height: 2rem; }
+	.asl-section__title, .asl-fse h2 { font-size: 1.75rem; line-height: 2.25rem; }
+	.asl-link-item h3, .asl-featured__title { font-size: 1.375rem; line-height: 1.875rem; }
 }
 
 /* ================================================================== *
@@ -1063,22 +1063,22 @@ a:focus {
 .asl-breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 16px; padding: 0; font-size: 1.125rem; line-height: 1.75rem; color: var(--asl-text-2); }
 .asl-breadcrumb li + li::before { content: "/"; margin-right: 8px; color: var(--asl-text-2); }
 .asl-breadcrumb a { color: #17324d; font-weight: 600; text-decoration: underline; }
-.asl-list-head__title { font-size: 3rem; line-height: 3.5rem; font-weight: 700; letter-spacing: -2px; margin: 0 0 16px; color: var(--asl-ink); }
-.asl-list-head__lead { font-size: 1.5rem; line-height: 2rem; color: var(--asl-text-2); margin: 0; }
+.asl-list-head__title { font-size: 2.5rem; line-height: 3rem; font-weight: 700; letter-spacing: -1px; margin: 0 0 16px; color: var(--asl-ink); }
+.asl-list-head__lead { font-size: 1.25rem; line-height: 1.75rem; color: var(--asl-text-2); margin: 0; }
 
 .asl-service-card { background: #fff; border-radius: 4px; box-shadow: 0 8px 16px rgba(0,0,0,.15); padding: 24px; height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
-.asl-service-card h3 { font-size: 1.5rem; line-height: 2rem; font-weight: 600; margin: 0 0 16px; }
+.asl-service-card h3 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; margin: 0 0 16px; }
 .asl-service-card h3 a { color: var(--asl-header); text-decoration: none; }
 .asl-service-card p { font-size: 1.125rem; line-height: 1.75rem; color: var(--asl-text-2); margin: 0; }
 
 .asl-ghost { border-bottom: 1px solid var(--asl-border-soft); padding-bottom: 24px; height: 100%; }
-.asl-ghost h3 { font-size: 2rem; line-height: 2.5rem; font-weight: 700; margin: 0 0 16px; }
+.asl-ghost h3 { font-size: 1.5rem; line-height: 2rem; font-weight: 700; margin: 0 0 16px; }
 .asl-ghost h3 a { color: var(--asl-header); text-decoration: none; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .asl-ghost h3 svg { color: var(--asl-link); flex: none; margin-top: 6px; }
 .asl-ghost p { font-size: 1.125rem; line-height: 1.75rem; color: var(--asl-text-2); margin: 0; }
 .asl-ghost-row { --bs-gutter-x: 3rem; }
 .asl-news__phone { font-family: var(--asl-font-mono); font-size: .875rem; color: var(--asl-text-3); }
-@media (max-width: 767px) { .asl-list-head__title { font-size: 2.25rem; line-height: 2.75rem; } .asl-ghost h3 { font-size: 1.5rem; line-height: 2rem; } }
+@media (max-width: 767px) { .asl-list-head__title { font-size: 2rem; line-height: 2.5rem; } .asl-ghost h3 { font-size: 1.25rem; line-height: 1.75rem; } }
 
 /* Le liste hanno la propria breadcrumb: si nasconde quella del parent */
 .post-type-archive-dipartimento .breadcrumb-wrapper { display: none; }
@@ -1095,8 +1095,8 @@ a:focus {
 .asl-detail-head { background: #fff; padding: 24px 0 24px; border-bottom: 1px solid var(--asl-border-soft); font-family: var(--asl-font-family); }
 .asl-detail-head.is-bare { border-bottom: 0; }
 .asl-detail-head__row { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
-.asl-detail-head__title { font-size: 2.5rem; line-height: 3rem; font-weight: 700; margin: 0 0 12px; color: var(--asl-ink); }
-.asl-detail-head__lead { font-size: 1.5rem; line-height: 2rem; color: var(--asl-text-2); margin: 0 0 12px; }
+.asl-detail-head__title { font-size: 2.25rem; line-height: 2.75rem; font-weight: 700; margin: 0 0 12px; color: var(--asl-ink); }
+.asl-detail-head__lead { font-size: 1.25rem; line-height: 1.75rem; color: var(--asl-text-2); margin: 0 0 12px; }
 .asl-detail-head__status { margin: 0; font-size: 1rem; color: var(--asl-text-2); }
 .asl-badge { display: inline-block; background: var(--asl-section); border: 1px solid var(--asl-border); border-radius: 4px; padding: 4px 16px; font-size: .875rem; font-weight: 600; color: var(--asl-text-2); margin-right: 8px; }
 .asl-share { background: none; border: 0; color: var(--asl-header); font-weight: 600; font-size: .875rem; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; cursor: pointer; white-space: nowrap; }
@@ -1108,7 +1108,7 @@ a:focus {
 .asl-detail { background: #fff; padding: 32px 0 64px; font-family: var(--asl-font-family); color: var(--asl-ink); }
 .asl-detail a { color: var(--asl-header); }
 .asl-detail-section { margin: 0 0 64px; scroll-margin-top: 24px; }
-.asl-detail-section h2 { font-size: 2.25rem; line-height: 2.75rem; font-weight: 700; margin: 0 0 16px; color: var(--asl-ink); }
+.asl-detail-section h2 { font-size: 1.75rem; line-height: 2.25rem; font-weight: 700; margin: 0 0 16px; color: var(--asl-ink); }
 .asl-prose, .asl-prose p, .asl-prose li { font-family: "Lora", Georgia, serif; font-size: 1.125rem; line-height: 1.75rem; color: var(--asl-text-2); }
 .asl-prose p { margin: 0 0 12px; }
 .asl-detail .asl-btn { margin-top: 8px; background: var(--asl-header); padding: 16px 24px; font-size: 1rem; }
@@ -1119,7 +1119,7 @@ a:focus {
 .asl-contacts a { text-decoration: none; color: var(--asl-text-2); }
 
 .asl-place { background: #fff; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,.15); padding: 24px; height: 100%; display: flex; flex-direction: column; gap: 12px; }
-.asl-place h3 { font-size: 1.5rem; line-height: 2rem; font-weight: 600; margin: 0; }
+.asl-place h3 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; margin: 0; }
 .asl-place h3 a { text-decoration: none; }
 .asl-place p { margin: 0; color: var(--asl-text-2); font-size: 1rem; line-height: 1.75rem; }
 .asl-place__map { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--asl-border); display: flex; justify-content: flex-end; align-items: center; gap: 8px; font-weight: 600; text-decoration: none; }
@@ -1181,7 +1181,7 @@ a:focus {
 .asl-detail-head__upd { font-size: .875rem; color: var(--asl-text-3); }
 
 .asl-article > *:first-child { margin-top: 0; }
-.asl-article h2 { font-family: var(--asl-font-family); font-size: 2.25rem; line-height: 2.75rem; font-weight: 700; color: var(--asl-ink); margin: 56px 0 16px; scroll-margin-top: 24px; }
+.asl-article h2 { font-family: var(--asl-font-family); font-size: 1.75rem; line-height: 2.25rem; font-weight: 700; color: var(--asl-ink); margin: 56px 0 16px; scroll-margin-top: 24px; }
 .asl-article h2:first-child { margin-top: 0; }
 .asl-article h3 { font-family: var(--asl-font-family); font-size: 1.5rem; line-height: 2rem; font-weight: 600; color: var(--asl-ink); margin: 32px 0 12px; }
 .asl-article img { max-width: 100%; height: auto; }
@@ -1192,3 +1192,27 @@ a:focus {
 
 /* I link nelle liste non devono ereditare il colore generico */
 .asl-list .asl-featured__title a, .asl-list .asl-news__body h3 a { color: var(--asl-header); }
+
+/* ------------------------------------------------------------------ *
+ * Marchio con logo immagine (Figma: icona 72px, nome 32/40 bold, tag line 16/24)
+ * ------------------------------------------------------------------ */
+.asl-brand { display: inline-flex; align-items: center; gap: 16px; color: #fff !important; text-decoration: none; }
+.asl-brand__logo { width: 72px; height: 72px; flex: none; display: block; }
+.asl-brand__text { display: flex; flex-direction: column; }
+.asl-brand__title { font-size: 2rem; line-height: 2.5rem; font-weight: 700; color: #fff; }
+.asl-brand__tag { font-size: 1rem; line-height: 1.5rem; font-weight: 400; color: #fff; }
+.asl-footer-brand { display: inline-flex; align-items: center; gap: 8px; padding-block: 8px; color: #fff !important; text-decoration: none; }
+.asl-footer-brand img { width: 40px; height: 40px; flex: none; }
+.asl-footer-brand span { font-size: 1.5rem; line-height: 2rem; font-weight: 600; }
+@media (max-width: 767px) {
+	.asl-brand__logo { width: 48px; height: 48px; }
+	.asl-brand__title { font-size: 1.375rem; line-height: 1.75rem; }
+	.asl-brand__tag { font-size: .875rem; line-height: 1.25rem; }
+}
+
+/* ------------------------------------------------------------------ *
+ * Menu principale allineato al logo (Figma: box della prima voce a filo del logo,
+ * testo rientrato di 16px). Il parent da' alla lista un padding-left di 24px.
+ * ------------------------------------------------------------------ */
+.dci-asl-navbar .navbar-collapsable .navbar-nav.dci-asl-menu { padding-left: 0 !important; margin-left: 0 !important; }
+.dci-asl-navbar .navbar-nav.dci-asl-menu > li > a { padding-left: 16px !important; padding-right: 16px !important; }

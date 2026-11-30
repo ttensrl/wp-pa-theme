@@ -84,3 +84,12 @@ function musei_date_range( int $post_id ): string {
 function musei_placeholder_icon( int $size = 56 ): string {
 	return '<svg class="mu-ph-icon" viewBox="0 0 108 56" width="' . $size * 2 . '" height="' . $size . '" aria-hidden="true"><path d="M0 51a5 5 0 0 1 5-5h10l28-33a4 4 0 0 1 6 0l15 17 9-9a3 3 0 0 1 5 0l30 25a5 5 0 0 1-3 9H5a5 5 0 0 1-5-4z" fill="currentColor"/><circle cx="85" cy="10" r="8" fill="currentColor"/></svg>';
 }
+
+/** Tagli abilitati per i tipi di contenuto del museo. */
+add_action( 'init', function () {
+	foreach ( array( 'sede', 'mostra', 'opera', 'post' ) as $pt ) {
+		if ( post_type_exists( $pt ) ) {
+			register_taxonomy_for_object_type( 'post_tag', $pt );
+		}
+	}
+}, 20 );

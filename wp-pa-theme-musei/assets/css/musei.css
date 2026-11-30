@@ -218,3 +218,9 @@ body { font-family: var(--mu-font); color: var(--mu-ink); background: #fff !impo
 }
 .mu-navbar .navbar-collapsable .navbar-nav > li, .mu-navbar .navbar-collapsable .navbar-nav > li > a { border: 0 !important; box-shadow: none !important; }
 .mu-navbar .navbar-collapsable .navbar-nav > li > a::before, .mu-navbar .navbar-collapsable .navbar-nav > li > a::after { display: none !important; }
+
+/* Menu principale allineato al logo (Figma: testo della prima voce a ~4px dal bordo del logo).
+   Il parent da' alla lista un padding-left di 24px: lo si azzera e si rientra del padding delle voci. */
+.mu-navbar .navbar-collapsable .navbar-nav.mu-menu { padding-left: 0 !important; margin-left: -12px !important; }
+.mu-navbar .navbar-collapsable .navbar-nav.mu-menu > li > a { padding-left: 16px !important; padding-right: 16px !important; }
+@media (max-width: 991px) { .mu-navbar .navbar-collapsable .navbar-nav.mu-menu { margin-left: 0 !important; } }

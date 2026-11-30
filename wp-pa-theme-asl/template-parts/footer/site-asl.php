@@ -14,6 +14,12 @@ $pec     = dci_contact_pec();
 $vat     = dci_mod( 'site_contact_vat' );
 $urp     = dci_mod( 'site_contact_urp' );
 $trasp   = dci_mod( 'site_contact_administration_transparent' );
+
+/* Helper per trovare page permalink via slug */
+$asl_page_url = function( $slug ) {
+	$page = get_page_by_path( $slug );
+	return $page ? get_permalink( $page ) : '';
+};
 ?>
 <section class="asl-rating" aria-labelledby="asl-rating-title">
 	<div class="container">
@@ -27,6 +33,7 @@ $trasp   = dci_mod( 'site_contact_administration_transparent' );
 		</div>
 	</div>
 </section>
+
 <footer class="it-footer dci-asl-footer">
 	<?php
 	/* ------------------------------------------------------------------ *
@@ -41,7 +48,10 @@ $trasp   = dci_mod( 'site_contact_administration_transparent' );
 				/* Colonna 1: Marchio dell'ente. */
 				?>
 				<div class="col-lg-3 col-md-4">
-					<?php dci_render_brand( array( 'class' => 'dci-asl-footer__brand' ) ); ?>
+					<a class="asl-footer-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+						<img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/logo-asl-footer.svg' ); ?>" alt="" width="40" height="40">
+						<span><?php bloginfo( 'name' ); ?></span>
+					</a>
 					<p class="dci-asl-footer__portal mt-3">
 						<?php echo esc_html__( 'Portale Sanitario Regionale', 'wp-digital-italia-asl' ); ?>
 					</p>
@@ -53,9 +63,9 @@ $trasp   = dci_mod( 'site_contact_administration_transparent' );
 				<div class="col-lg-3 col-md-4">
 					<h6 class="dci-asl-footer__section-title"><?php esc_html_e( 'Area Informativa', 'wp-digital-italia-asl' ); ?></h6>
 					<ul class="dci-asl-footer__section-list">
-						<li><a href="<?php echo esc_url( home_url( '/servizi-e-prestazioni/' ) ); ?>"><?php esc_html_e( 'Servizi e prestazioni', 'wp-digital-italia-asl' ); ?></a></li>
-						<li><a href="<?php echo esc_url( get_post_type_archive_link( 'dipartimento' ) ); ?>"><?php esc_html_e( 'Strutture', 'wp-digital-italia-asl' ); ?></a></li>
-						<li><a href="<?php echo esc_url( get_permalink( (int) get_option( 'page_for_posts' ) ?: home_url( '/asl-comunica/' ) ) ); ?>"><?php esc_html_e( 'ASL Comunica', 'wp-digital-italia-asl' ); ?></a></li>
+						<li><a href="<?php echo esc_url( get_post_type_archive_link( 'servizio' ) ?: $asl_page_url( 'servizi' ) ); ?>"><?php esc_html_e( 'Servizi e prestazioni', 'wp-digital-italia-asl' ); ?></a></li>
+						<li><a href="<?php echo esc_url( get_post_type_archive_link( 'dipartimento' ) ?: $asl_page_url( 'strutture' ) ); ?>"><?php esc_html_e( 'Strutture', 'wp-digital-italia-asl' ); ?></a></li>
+						<li><a href="<?php echo esc_url( get_permalink( get_option( 'page_for_posts' ) ) ?: $asl_page_url( 'notizie' ) ); ?>"><?php esc_html_e( 'Notizie', 'wp-digital-italia-asl' ); ?></a></li>
 					</ul>
 				</div>
 
@@ -65,14 +75,10 @@ $trasp   = dci_mod( 'site_contact_administration_transparent' );
 				<div class="col-lg-3 col-md-4">
 					<h6 class="dci-asl-footer__section-title"><?php esc_html_e( 'Area Istituzionale', 'wp-digital-italia-asl' ); ?></h6>
 					<ul class="dci-asl-footer__section-list">
-						<li><a href="<?php echo esc_url( home_url( '/organizzazione/' ) ); ?>"><?php esc_html_e( 'Organizzazione', 'wp-digital-italia-asl' ); ?></a></li>
-						<li><a href="<?php echo esc_url( home_url( '/documenti/' ) ); ?>"><?php esc_html_e( 'Documenti', 'wp-digital-italia-asl' ); ?></a></li>
-						<li><a href="<?php echo esc_url( get_post_type_archive_link( 'persona' ) ); ?>"><?php esc_html_e( 'Persone', 'wp-digital-italia-asl' ); ?></a></li>
-						<li><a href="<?php echo esc_url( home_url( '/lavora-con-noi/' ) ); ?>"><?php esc_html_e( 'Lavora con noi', 'wp-digital-italia-asl' ); ?></a></li>
-						<?php if ( $urp ) : ?>
-							<li><a href="<?php echo esc_url( $urp ); ?>"><?php esc_html_e( 'Ufficio Relazioni con il Pubblico (URP)', 'wp-digital-italia-asl' ); ?></a></li>
-						<?php endif; ?>
-						<li><a href="<?php echo esc_url( home_url( '/cup/' ) ); ?>"><?php esc_html_e( 'Centro Unico Prenotazioni (CUP)', 'wp-digital-italia-asl' ); ?></a></li>
+						<li><a href="<?php echo esc_url( $asl_page_url( 'organigramma' ) ?: home_url( '/organizzazione/' ) ); ?>"><?php esc_html_e( 'Organizzazione', 'wp-digital-italia-asl' ); ?></a></li>
+						<li><a href="<?php echo esc_url( $asl_page_url( 'azienda' ) ?: home_url( '/' ) ); ?>"><?php esc_html_e( 'Chi siamo', 'wp-digital-italia-asl' ); ?></a></li>
+						<li><a href="<?php echo esc_url( get_post_type_archive_link( 'persona' ) ?: home_url( '/' ) ); ?>"><?php esc_html_e( 'Persone', 'wp-digital-italia-asl' ); ?></a></li>
+						<li><a href="<?php echo esc_url( $urp ?: $asl_page_url( 'contatti' ) ); ?>"><?php esc_html_e( 'Contatti', 'wp-digital-italia-asl' ); ?></a></li>
 					</ul>
 				</div>
 
@@ -82,13 +88,9 @@ $trasp   = dci_mod( 'site_contact_administration_transparent' );
 				<div class="col-lg-3">
 					<h6 class="dci-asl-footer__section-title"><?php esc_html_e( 'Trasparenza', 'wp-digital-italia-asl' ); ?></h6>
 					<ul class="dci-asl-footer__section-list">
-						<?php if ( $trasp ) : ?>
-							<li><a href="<?php echo esc_url( $trasp ); ?>"><?php esc_html_e( 'Amministrazione trasparente', 'wp-digital-italia-asl' ); ?></a></li>
-						<?php else : ?>
-							<li><a href="<?php echo esc_url( home_url( '/amministrazione-trasparente/' ) ); ?>"><?php esc_html_e( 'Amministrazione trasparente', 'wp-digital-italia-asl' ); ?></a></li>
-						<?php endif; ?>
-						<li><a href="<?php echo esc_url( home_url( '/albo-pretorio/' ) ); ?>"><?php esc_html_e( 'Albo pretorio', 'wp-digital-italia-asl' ); ?></a></li>
-						<li><a href="<?php echo esc_url( home_url( '/carta-dei-servizi/' ) ); ?>"><?php esc_html_e( 'Carta dei servizi', 'wp-digital-italia-asl' ); ?></a></li>
+						<li><a href="<?php echo esc_url( $trasp ?: $asl_page_url( 'amministrazione-trasparente' ) ); ?>"><?php esc_html_e( 'Amministrazione trasparente', 'wp-digital-italia-asl' ); ?></a></li>
+						<li><a href="<?php echo esc_url( $asl_page_url( 'carta-dei-servizi' ) ?: home_url( '/carta-dei-servizi/' ) ); ?>"><?php esc_html_e( 'Carta dei servizi', 'wp-digital-italia-asl' ); ?></a></li>
+						<li><a href="<?php echo esc_url( home_url( '/documenti/' ) ); ?>"><?php esc_html_e( 'Documenti', 'wp-digital-italia-asl' ); ?></a></li>
 					</ul>
 				</div>
 

@@ -9,14 +9,22 @@
  */
 $area = dci_area_personale();
 $lang = apply_filters( 'dci_topbar_language', 'ITA' );
+
+/* Link all'ente di riferimento (portale sanitario regionale) della fascia alta. */
+$asl_entities = dci_parent_entities();
+$asl_entity   = $asl_entities[0] ?? array( 'name' => '', 'url' => '' );
+
+/* Logo del marchio: quello caricato dal Personalizza oppure il logo del prototipo. */
+$asl_logo = has_custom_logo() ? (string) wp_get_attachment_image_url( (int) get_theme_mod( 'custom_logo' ), 'full' ) : get_stylesheet_directory_uri() . '/assets/images/logo-asl.svg';
+$asl_tag  = get_bloginfo( 'description' );
 ?>
 <header class="it-header-wrapper dci-asl-header">
 	<!-- Fascia alta (topbar): selettore lingua + area personale -->
 	<div class="dci-asl-topbar">
 		<div class="container dci-asl-topbar__inner">
 			<span class="dci-asl-topbar__link">
-				<a href="<?php echo esc_url( home_url( '/' ) ); ?>">
-					<?php echo esc_html( get_bloginfo( 'description' ) ?: 'Link al portale sanitario regionale' ); ?>
+				<a href="<?php echo esc_url( $asl_entity['url'] ?: home_url( '/' ) ); ?>">
+					<?php echo esc_html( $asl_entity['name'] ?: __( 'Link al portale sanitario regionale', 'wp-digital-italia-asl' ) ); ?>
 				</a>
 			</span>
 
@@ -42,7 +50,13 @@ $lang = apply_filters( 'dci_topbar_language', 'ITA' );
 	<div class="dci-asl-masthead">
 		<div class="container">
 			<div class="dci-asl-masthead__inner">
-				<?php dci_render_brand( array( 'class' => 'dci-asl-brand' ) ); ?>
+				<a class="asl-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+					<img class="asl-brand__logo" src="<?php echo esc_url( $asl_logo ); ?>" alt="" width="72" height="72">
+					<span class="asl-brand__text">
+						<span class="asl-brand__title"><?php bloginfo( 'name' ); ?></span>
+						<?php if ( $asl_tag ) : ?><span class="asl-brand__tag"><?php echo esc_html( $asl_tag ); ?></span><?php endif; ?>
+					</span>
+				</a>
 
 				<div class="dci-asl-tools">
 					<?php dci_render_socials( array( 'label' => '', 'class' => 'dci-asl-socials' ) ); ?>
@@ -82,9 +96,9 @@ $lang = apply_filters( 'dci_topbar_language', 'ITA' );
 			$urp   = dci_mod( 'site_contact_urp' );
 			?>
 			<div class="dci-asl-info-strip__item">
-				<a href="<?php echo esc_url( home_url( '/prenota/' ) ); ?>">
+				<a href="<?php echo esc_url( home_url( '/servizi/' ) ?: home_url( '/' ) ); ?>">
 					<?php echo dci_icon( 'calendar', 'icon icon-sm' ); ?>
-					<?php esc_html_e( 'Prenota servizi e prestazioni', 'wp-digital-italia-asl' ); ?>
+					<?php esc_html_e( 'Servizi e Prenotazioni', 'wp-digital-italia-asl' ); ?>
 				</a>
 			</div>
 			<?php if ( $phone ) : ?>
@@ -98,15 +112,15 @@ $lang = apply_filters( 'dci_topbar_language', 'ITA' );
 			<div class="dci-asl-info-strip__item">
 				<a href="<?php echo esc_url( $urp ?: home_url( '/contatti/' ) ); ?>">
 					<?php echo dci_icon( 'mail', 'icon icon-sm' ); ?>
-					<?php esc_html_e( 'Richiedi informazioni o fai una segnalazione', 'wp-digital-italia-asl' ); ?>
+					<?php esc_html_e( 'Contatti', 'wp-digital-italia-asl' ); ?>
 				</a>
 			</div>
-			<?php if ( $phone ) : ?>
+			<?php if ( $email ) : ?>
 				<div class="dci-asl-info-strip__item">
-					<span class="dci-asl-info-strip__label">
-						<?php echo dci_icon( 'telephone', 'icon icon-sm' ); ?>
-						URP <?php echo esc_html( $phone ); ?>
-					</span>
+					<a href="mailto:<?php echo esc_attr( $email ); ?>">
+						<?php echo dci_icon( 'mail', 'icon icon-sm' ); ?>
+						<?php esc_html_e( 'Email', 'wp-digital-italia-asl' ); ?>
+					</a>
 				</div>
 			<?php endif; ?>
 		</div>
